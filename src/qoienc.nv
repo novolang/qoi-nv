@@ -299,7 +299,7 @@ pub fn encode(h: QoiHeader, samples: Bytes) -> Result<Bytes, QoiError>
     var out = bytes.zeros(qoi.max_encoded_size(h))
     let w0 = start(encoder(h), var out, 0)
     let w1 = push_samples(w0.enc, samples, ch, var out, w0.at)
-    let (_, end) = finish(w1.enc, out, w1.at)!
+    let (_, end) = finish(w1.enc, var out, w1.at)!
     Ok(bytes.slice(out, 0, end))
 
 // The encoder's working state: the table and the previous pixel packed

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- Internal: the call of `finish` in the encoder passes its `var` argument with the `var` marker, so a program that depends on the package builds with no E2050 warning. No signature and no answer changed.
+
 ## 0.1.1 — 2026-10-25
 
 A call that passes a variable to a `var` parameter now writes the `var` marker, which the 0.21.1 compiler asks for (E2050).  The package needs Novo 0.21.1 or later.  A file that names a sibling module's type, function or constant now has the `use` line for that module (E2033, E2003).  No signature and no behaviour changed.
